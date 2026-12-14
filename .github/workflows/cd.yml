@@ -28,51 +28,40 @@ permissions:
   pages: write
   id-token: write
 
-concurrency:
-  group: "pages"
-  cancel-in-progress: true
-
 jobs:
-  build-docs:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-
-      - name: Generate PHPDoc
-        uses: docker://phpdoc/phpdoc:3
-        with:
-          args: -d src,core -t docs/api
-
-      - name: Upload docs artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: phpdoc-api
-          path: docs/api
-
-      - name: Setup GitHub Pages
-        if: inputs.deploy-docs
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages artifact
-        if: inputs.deploy-docs
-        uses: actions/upload-pages-artifact@v3
-        with:
-          path: ./docs/api
-
   deploy-pages:
-    needs: build-docs
     if: inputs.deploy-docs
+    concurrency:
+      group: "pages"
+      cancel-in-progress: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      - name: Download docs artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: phpdoc-api
+          path: docs/api
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs/api
+
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
 
   deploy-prod:
     if: inputs.deploy-prod
+    concurrency:
+      group: "production"
+      cancel-in-progress: false
     runs-on: ubuntu-latest
     environment: production
     steps:
@@ -80,7 +69,7 @@ jobs:
 
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
 
       - name: Cache Composer
         uses: actions/cache@v4
