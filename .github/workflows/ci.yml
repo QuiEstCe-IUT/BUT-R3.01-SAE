@@ -1,30 +1,39 @@
 name: CI
 
 on:
-  pull_request:
-    branches: [dev, main]
-  push:
-    branches: [dev]
   workflow_call:
+    inputs:
+      run-sonar:
+        description: 'Run SonarQube Cloud scan'
+        required: false
+        type: boolean
+        default: true
+    secrets:
+      SONAR_TOKEN:
+        required: false
 
-# Droits minimaux : la CI n'a besoin que de lire le dépôt
 permissions:
   contents: read
 
 jobs:
-  quality:
+  prepare:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0   # utile pour Sonar à l'étape suivante
 
       - uses: shivammathur/setup-php@v2
         with:
           php-version: '8.4'
           extensions: mbstring, pdo_sqlite, pdo_pgsql
-          coverage: pcov
           tools: composer:v2
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
 
       - name: Install dependencies
         run: composer install --no-interaction --prefer-dist
@@ -35,6 +44,29 @@ jobs:
       - name: Security audit of dependencies
         run: composer audit
 
+  quality:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, pdo_pgsql
+          tools: composer:v2
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
+
       - name: Coding standards (PHPCS)
         run: composer cs
         continue-on-error: true   # temporaire, jusqu'au nettoyage PSR-12
@@ -42,16 +74,44 @@ jobs:
       - name: Static analysis (PHPStan)
         run: composer stan
 
-      - name: Generate PHPDoc
-        uses: docker://phpdoc/phpdoc:3
+  tests:
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
         with:
-          args: -d src,core -t docs/api
+          fetch-depth: 0   # utile pour SonarQube
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_sqlite, pdo_pgsql
+          coverage: pcov
+          tools: composer:v2
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - name: Install dependencies
+        run: composer install --no-interaction --prefer-dist
 
       - name: Unit tests (PHPUnit)
         run: vendor/bin/phpunit --coverage-clover coverage/clover.xml
 
+      - name: Upload coverage artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: coverage/clover.xml
+
       - name: SonarQube Cloud scan
-        if: github.ref != 'refs/heads/main'
+        if: inputs.run-sonar
         uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}

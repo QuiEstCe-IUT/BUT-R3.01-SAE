@@ -1,0 +1,119 @@
+name: CD
+
+on:
+  workflow_call:
+    inputs:
+      deploy-docs:
+        description: 'Deploy PHPDoc to GitHub Pages'
+        required: false
+        type: boolean
+        default: true
+      deploy-prod:
+        description: 'Deploy application to Alwaysdata'
+        required: false
+        type: boolean
+        default: true
+    secrets:
+      ALWAYSDATA_SSH_KEY:
+        required: false
+      ALWAYSDATA_KNOWN_HOSTS:
+        required: false
+      ALWAYSDATA_USER:
+        required: false
+      ALWAYSDATA_HOST:
+        required: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: true
+
+jobs:
+  build-docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate PHPDoc
+        uses: docker://phpdoc/phpdoc:3
+        with:
+          args: -d src,core -t docs/api
+
+      - name: Upload docs artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpdoc-api
+          path: docs/api
+
+      - name: Setup GitHub Pages
+        if: inputs.deploy-docs
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        if: inputs.deploy-docs
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./docs/api
+
+  deploy-pages:
+    needs: build-docs
+    if: inputs.deploy-docs
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+  deploy-prod:
+    if: inputs.deploy-prod
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+
+      - name: Cache Composer
+        uses: actions/cache@v4
+        with:
+          path: ~/.composer/cache
+          key: ${{ runner.os }}-composer-${{ hashFiles('**/composer.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-composer-
+
+      - run: composer install --no-dev --optimize-autoloader --no-interaction
+
+      - name: Configure SSH
+        env:
+          SSH_KEY: ${{ secrets.ALWAYSDATA_SSH_KEY }}
+          KNOWN_HOSTS: ${{ secrets.ALWAYSDATA_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          echo "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Deploy with rsync
+        env:
+          DEPLOY_USER: ${{ secrets.ALWAYSDATA_USER }}
+          DEPLOY_HOST: ${{ secrets.ALWAYSDATA_HOST }}
+        run: |
+          rsync -avz --delete \
+            --omit-dir-times \
+            --chmod=Dg+rwx,Fg+rw \
+            --exclude='.git*' --exclude='.github' --exclude='tests' \
+            --exclude='config/database.php' --exclude='logs' \
+            --exclude='phpunit.xml' --exclude='phpstan.neon' --exclude='phpstan-baseline.neon' \
+            --exclude='phpcs.xml' --exclude='sonar-project.properties' \
+            --exclude='coverage' \
+            -e "ssh -i ~/.ssh/deploy_key" \
+            ./ "$DEPLOY_USER@$DEPLOY_HOST:www/"
