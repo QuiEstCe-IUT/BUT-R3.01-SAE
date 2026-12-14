@@ -1,0 +1,26 @@
+name: Main
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+    with:
+      run-sonar: false
+    secrets: inherit
+
+  cd:
+    needs: ci
+    uses: ./.github/workflows/cd.yml
+    with:
+      deploy-docs: true
+      deploy-prod: true
+    secrets: inherit
