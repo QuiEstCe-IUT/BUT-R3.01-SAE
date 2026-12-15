@@ -99,10 +99,6 @@ jobs:
           rsync -avz --delete \
             --omit-dir-times \
             --chmod=Dg+rwx,Fg+rw \
-            --exclude='.git*' --exclude='.github' --exclude='tests' \
-            --exclude='config/database.php' --exclude='logs' \
-            --exclude='phpunit.xml' --exclude='phpstan.neon' --exclude='phpstan-baseline.neon' \
-            --exclude='phpcs.xml' --exclude='sonar-project.properties' \
-            --exclude='coverage' \
+            --exclude='config/database.php' \
             -e "ssh -i ~/.ssh/deploy_key" \
-            ./ "$DEPLOY_USER@$DEPLOY_HOST:www/"
+            public src core config vendor "$DEPLOY_USER@$DEPLOY_HOST:www/"
