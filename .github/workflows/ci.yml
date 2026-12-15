@@ -77,6 +77,8 @@ jobs:
   tests:
     needs: prepare
     runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -111,10 +113,8 @@ jobs:
           path: coverage/clover.xml
 
       - name: SonarQube Cloud scan
-        if: ${{ inputs.run-sonar && secrets.SONAR_TOKEN != '' }}
+        if: inputs.run-sonar && env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@v6
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
   docs:
     runs-on: ubuntu-latest
