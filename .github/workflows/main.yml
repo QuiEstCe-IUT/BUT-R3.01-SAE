@@ -19,6 +19,7 @@ jobs:
 
   cd:
     needs: ci
+    if: github.ref == 'refs/heads/main'
     uses: ./.github/workflows/cd.yml
     with:
       deploy-docs: true

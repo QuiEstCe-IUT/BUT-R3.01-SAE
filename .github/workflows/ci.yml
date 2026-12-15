@@ -77,6 +77,8 @@ jobs:
   tests:
     needs: prepare
     runs-on: ubuntu-latest
+    env:
+      SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -104,14 +106,29 @@ jobs:
         run: vendor/bin/phpunit --coverage-clover coverage/clover.xml
 
       - name: Upload coverage artifact
-        if: always()
+        if: always() && github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: coverage-report
           path: coverage/clover.xml
 
       - name: SonarQube Cloud scan
-        if: inputs.run-sonar
+        if: inputs.run-sonar && env.SONAR_TOKEN != ''
         uses: SonarSource/sonarqube-scan-action@v6
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate PHPDoc
+        uses: docker://phpdoc/phpdoc:3
+        with:
+          args: -d src,core -t docs/api
+
+      - name: Upload docs artifact
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: phpdoc-api
+          path: docs/api
