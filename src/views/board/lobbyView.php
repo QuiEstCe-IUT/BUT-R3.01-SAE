@@ -53,7 +53,14 @@ class LobbyView
                             <div>
                                 <h3>Créer un salon</h3>
                                 <form action="/lobby?action=create_room" method="POST">
-                                    <input type="text" name="room_name" placeholder="Nom de la partie" required>
+                                    <label for="room_name">Nom de la partie</label>
+                                    <input
+                                        type="text"
+                                        id="room_name"
+                                        name="room_name"
+                                        placeholder="Nom de la partie"
+                                        required
+                                    >
                                     <button type="submit">Créer</button>
                                 </form>
                             </div>
@@ -67,8 +74,14 @@ class LobbyView
                                     <div>
                                         <?php foreach ($rooms as $room): ?>
                                             <div>
-                                                <span><?= htmlspecialchars($room['name'] ?? 'Partie #' . $room['gid']) ?></span>
-                                                <a href="/lobby?action=join_room&room_id=<?= urlencode((string)$room['gid']) ?>">Rejoindre</a>
+                                                <span>
+                                                    <?= htmlspecialchars($room['name'] ?? 'Partie #' . $room['gid']) ?>
+                                                </span>
+                                                <a
+                                                    href="/lobby?action=join_room&room_id=<?= urlencode((string)$room['gid']) ?>"
+                                                >
+                                                    Rejoindre
+                                                </a>
                                             </div>
                                         <?php endforeach; ?>
                                     </div>
