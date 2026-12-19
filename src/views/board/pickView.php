@@ -5,7 +5,7 @@ namespace src\views\board;
 use src\views\_Layout;
 
 class PickView {
-    public function show($characters) {
+    public function show($characters, bool $opponentPicking = false, bool $hasPicked = false) {
         $layout = new _Layout();
         $characters = $characters ?? [];
         ?>
@@ -13,7 +13,6 @@ class PickView {
         <html lang="fr">
             <head>
                 <meta charset="UTF-8">
-                <link rel="stylesheet" href="assets/styles/pickViewStyle.css">
                 <?php $layout->start_page(); ?>
                 <title>Choisir un personnage</title>
             </head>
@@ -22,17 +21,25 @@ class PickView {
                     <?php $layout->navigation(); ?>
                 </header>
 
-                <main style="padding: 20px; text-align: center;">
+                <main>
                     <h1>Choisissez votre personnage</h1>
 
-                    <?php if (empty($characters)): ?>
+                    <?php if ($opponentPicking): ?>
+                        <div role="status">
+                            <p>Le joueur adverse est toujours en train de choisir son personnage...</p>
+                        </div>
+                    <?php endif; ?>
+
+                    <?php if ($hasPicked): ?>
+                        <p>Votre personnage est enregistré. En attente du début de la partie...</p>
+                    <?php elseif (empty($characters)): ?>
                         <p>Aucun personnage disponible.</p>
                     <?php else: ?>
                         <form action="/board/selectCharacter" method="POST">
-                            <div style="display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 20px;">
+                            <div>
                                 <?php foreach ($characters as $character): ?>
-                                    <label style="border: 1px solid #ddd; padding: 10px; cursor: pointer;">
-                                        <input type="radio" name="character_id" value="<?= htmlspecialchars($character['id']) ?>" required>
+                                    <label>
+                                        <input type="radio" name="character_id" value="<?= htmlspecialchars((string)$character['id']) ?>" required>
                                         <span><?= htmlspecialchars($character['name']) ?></span>
                                     </label>
                                 <?php endforeach; ?>
