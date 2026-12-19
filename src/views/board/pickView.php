@@ -4,8 +4,10 @@ namespace src\views\board;
 
 use src\views\_Layout;
 
-class PickView {
-    public function show($characters, bool $opponentPicking = false, bool $hasPicked = false) {
+class PickView
+{
+    public function show($characters, bool $opponentPicking = false, bool $hasPicked = false)
+    {
         $layout = new _Layout();
         $characters = $characters ?? [];
         ?>
@@ -25,9 +27,9 @@ class PickView {
                     <h1>Choisissez votre personnage</h1>
 
                     <?php if ($opponentPicking): ?>
-                        <div role="status">
+                        <output>
                             <p>Le joueur adverse est toujours en train de choisir son personnage...</p>
-                        </div>
+                        </output>
                     <?php endif; ?>
 
                     <?php if ($hasPicked): ?>
@@ -39,7 +41,12 @@ class PickView {
                             <div>
                                 <?php foreach ($characters as $character): ?>
                                     <label>
-                                        <input type="radio" name="character_id" value="<?= htmlspecialchars((string)$character['id']) ?>" required>
+                                        <input
+                                            type="radio"
+                                            name="character_id"
+                                            value="<?= htmlspecialchars((string)$character['id']) ?>"
+                                            required
+                                        >
                                         <span><?= htmlspecialchars($character['name']) ?></span>
                                     </label>
                                 <?php endforeach; ?>
