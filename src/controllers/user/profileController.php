@@ -21,7 +21,6 @@ class ProfileController
             exit;
         }
 
-        // Ne pas transmettre le hash du mot de passe à la vue.
         $profile = [
             'login' => $user['login'],
             'first_name' => $user['first_name'],

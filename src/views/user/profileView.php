@@ -4,16 +4,9 @@ namespace src\views\user;
 
 use src\views\_Layout;
 
-/**
- * View for the user profile page.
- */
 class ProfileView
 {
-    /**
-     * Display the current user's profile.
-     *
-     * @param array<string, mixed> $profile
-     */
+
     public function show(array $profile): void
     {
         $layout = new _Layout();
