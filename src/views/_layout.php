@@ -13,28 +13,28 @@ class _Layout {
     public function start_page(): void {
         echo '<meta name="viewport" content="width=device-width, initial-scale=1">';
         echo '<link rel="icon" type="image/x-icon" href="favicon.ico">';
-        echo '<title>Qui est-ce?</title>';
+        echo '<title>Qui sont-ils ?</title>';
 
         // CSS d'impression integre a la page pour eviter une requete HTTP supplementaire
         echo '<style media="print">' . file_get_contents(__DIR__ . '/../../public/assets/styles/_print.min.css') . '</style>';
 
-        // prefixe meta description)
-        echo '<meta name="description" content="Jeu en ligne Qui est-ce? - Devinez le personnage mystère de votre adversaire.">';
+        // prefixe meta description
+        echo '<meta name="description" content="Jeu en ligne Qui sont-ils ? - Devinez le personnage mystère de votre adversaire.">';
 
         // Open Graph (Facebook, Discord, LinkedIn, etc.)
-        echo '<meta property="og:title" content="Qui est-ce?">';
-        echo '<meta property="og:description" content="Jeu en ligne Qui est-ce? - Devinez le personnage mystère de votre adversaire.">';
+        echo '<meta property="og:title" content="Qui sont-ils ?">';
+        echo '<meta property="og:description" content="Jeu en ligne Qui sont-ils ? - Devinez le personnage mystère de votre adversaire.">';
         echo '<meta property="og:type" content="website">';
         echo '<meta property="og:image" content="favicon.ico">';
 
         // Twitter Card
         echo '<meta name="twitter:card" content="summary">';
-        echo '<meta name="twitter:title" content="Qui est-ce?">';
-        echo '<meta name="twitter:description" content="Jeu en ligne Qui est-ce? - Devinez le personnage mystère de votre adversaire.">';
+        echo '<meta name="twitter:title" content="Qui sont-ils ?">';
+        echo '<meta name="twitter:description" content="Jeu en ligne Qui sont-ils ? - Devinez le personnage mystère de votre adversaire.">';
     }
 
     /**
-     * Display the view of the signup page.
+     * Display the footer of the page.
      *
      * @return void
      */
@@ -46,7 +46,7 @@ class _Layout {
     }
 
     /**
-     * Display the view of the signup page.
+     * Display the navigation bar of the page.
      *
      * @return void
      */
