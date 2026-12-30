@@ -18,9 +18,49 @@
 <br /><br />
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php,postgres,html,css,docker,nginx,redis,githubactions,linux&theme=dark" />
-  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=php,postgres,html,css,docker,nginx,redis,githubactions,linux&theme=light" />
-  <img alt="Stack technique : PHP, PostgreSQL, HTML5, CSS3, Docker, Nginx, Redis, GitHub Actions, Linux" src="https://skillicons.dev/icons?i=php,postgres,html,css,docker,nginx,redis,githubactions,linux&theme=light" />
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=php&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=php&theme=light" />
+  <img alt="PHP" src="https://skillicons.dev/icons?i=php&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=postgres&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=postgres&theme=light" />
+  <img alt="PostgreSQL" src="https://skillicons.dev/icons?i=postgres&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=html&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=html&theme=light" />
+  <img alt="HTML5" src="https://skillicons.dev/icons?i=html&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=css&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=css&theme=light" />
+  <img alt="CSS3" src="https://skillicons.dev/icons?i=css&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=docker&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=docker&theme=light" />
+  <img alt="Docker" src="https://skillicons.dev/icons?i=docker&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=nginx&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=nginx&theme=light" />
+  <img alt="Nginx" src="https://skillicons.dev/icons?i=nginx&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=redis&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=redis&theme=light" />
+  <img alt="Redis" src="https://skillicons.dev/icons?i=redis&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=githubactions&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=githubactions&theme=light" />
+  <img alt="GitHub Actions" src="https://skillicons.dev/icons?i=githubactions&theme=light" height="48" />
+</picture>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=linux&theme=dark" />
+  <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=linux&theme=light" />
+  <img alt="Linux" src="https://skillicons.dev/icons?i=linux&theme=light" height="48" />
 </picture>
 
 </div>
