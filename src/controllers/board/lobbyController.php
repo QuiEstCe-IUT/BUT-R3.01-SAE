@@ -22,28 +22,43 @@ class LobbyController {
         $action = $_GET['action'] ?? null;
 
         if ($action === 'create_room') {
-            if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-                http_response_code(405);
-                return;
-            }
+            if ($_SESSION['gid'] !== null) {
+                // On n'est pas actuellement dans un salon, donc on en créer un
+                if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+                    http_response_code(405);
+                    return;
+                }
 
-            $roomName = $_POST['room_name'] ?? null;
-            if (!is_string($roomName) || trim($roomName) === '') {
-                http_response_code(400);
-                echo 'Le nom du salon est obligatoire.';
-                return;
-            }
+                $roomName = $_POST['room_name'] ?? null;
+                if (!is_string($roomName) || trim($roomName) === '') {
+                    http_response_code(400);
+                    echo 'Le nom du salon est obligatoire.';
+                    return;
+                }
 
-            $roomName = trim($roomName);
-            $createdRoomId = null;
+                $roomName = trim($roomName);
+                $createdRoomId = null;
 
-            // On créer le salon en base avec son nom et l'utilisateur connecté comme créateur,
-            // puis récupérer son identifiant.
-            $createdRoomId = BoardModel::createGame($_SESSION['suid'], null, BoardModel::STATUS_LOBBY);
+                // On créer le salon en base avec son nom et l'utilisateur connecté comme créateur,
+                // puis récupérer son identifiant.
+                $createdRoomId = BoardModel::createGame($_SESSION['suid'], null, BoardModel::STATUS_LOBBY);
+                $_SESSION['gid'] = $createdRoomId; // On stocke l'id de la partie actuelle
 
-            if ($createdRoomId !== null && $createdRoomId !== false) {
-                header('Location: /board/lobby');
-                exit;
+                if ($createdRoomId !== null && $createdRoomId !== false) {
+                    // La partie n'a pas pu être créer
+                    header('Location: /board/lobby');
+                    exit;
+                }
+            } else {
+                // On est actuellement dans un salon, on vérifie le nombre de joueur et si il y'a nous et un autre joueur on commence la partie
+                // TODO : On va chercher les joueurs dans la partie depuis la BD
+                $p1 = null;
+                $p2 = null;
+
+                if (($p1 == $_SESSION['suid'] || $p2 == $_SESSION['suid']) && ($p1 !== null && $p2 !== null)) {
+                    header('Location: /board/pick');
+                    exit;
+                }
             }
         } elseif ($action === 'join_room') {
             $roomId = filter_input(INPUT_GET, 'room_id', FILTER_VALIDATE_INT);
@@ -52,27 +67,30 @@ class LobbyController {
                 return;
             }
 
-            $room = null;
-            // TODO: Récupérer le salon correspondant à cet identifiant en base.
+            // On récupère le salon correspondant à cet identifiant en base.
+            $room = BoardModel::getGameById($roomId);
 
             if ($room !== null) {
                 $roomAvailable = false;
-                // TODO: Vérifier que le salon attend un deuxième joueur et que l'utilisateur n'en fait pas déjà partie.
+                // On Vérifie que le salon attend un deuxième joueur et que l'utilisateur n'en fait pas déjà partie.
+                if ($room['game_status'] === BoardModel::STATUS_LOBBY && $room['p1'] !== $_SESSION['suid'] && $room['p2'] === null) {
+                    $roomAvailable = true;
+                }
 
                 if ($roomAvailable) {
-                    // TODO: Inscrire l'utilisateur connecté comme deuxième joueur en base.
+                    // Inscrire l'utilisateur connecté comme deuxième joueur en base.
+                    BoardModel::joinBoard($roomId, $_SESSION['suid']);
+                    $_SESSION['gid'] = $roomId; // On stocke l'id de la partie actuelle
 
-                    $playerCount = 0;
-                    // TODO: Récupérer le nombre de joueurs après son inscription.
+                    // TODO: Enregistrer l'heure de début de la partie (durée maximale : 30 minutes).
 
-                    if ($playerCount === 2) {
-                        // TODO: Enregistrer l'heure de début de la partie (durée maximale : 30 minutes).
-                        // TODO: Rediriger vers le choix du personnage secret.
-                        exit;
-                    }
+                    // Rediriger vers le choix du personnage secret.
+                    header('Location: /board/pick');
+                    exit;
                 }
             } else {
                 // TODO: Signaler que le salon n'existe plus et rediriger vers la liste des salons.
+
             }
         } elseif ($action === 'leave_room') {
             if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

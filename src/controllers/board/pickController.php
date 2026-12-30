@@ -8,7 +8,7 @@ class PickController {
     
 
     public function execute() : void {
-        // TODO 
+        // TODO : Aller chercher dans la BD les characters du board ?
         $characters = [
             ['id' => 1, 'name' => 'Prost'],
             ['id' => 2, 'name' => 'Casali']
@@ -22,12 +22,23 @@ class PickController {
         if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['character_id'])) {
             $characterId = $_POST['character_id'];
             
-            // On stocke le choix en session par exemple
+            // On stocke en BD et en session le choix en session par exemple (l'id du perso choisis)
             $_SESSION['selected_character'] = $characterId;
+            // TODO : Stocker en BD le choix de personnage
 
-            // On redirige vers la suite du jeu
-            header('Location: /board/game');
-            exit();
+
+            // TODO: Vérifier si l'autre joueur à finis de choisir son personnage
+            $otherPlayerChoosed = false;
+
+
+            if (otherPlayerChoosed == true) {
+                // On redirige vers la suite du jeu
+                header('Location: /board/choose');
+                exit();
+            } else {
+                // TODO : Afficher la vue disant que l'autre joueur est toujours en train de choisir son personnage
+
+            }
         }
     }
 }
