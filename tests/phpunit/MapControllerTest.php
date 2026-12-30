@@ -24,12 +24,11 @@ class MapControllerTest extends TestCase
 			'/user/signup',
 			'/user/forgotten_password',
 			'/legalNotice',
-			'/article',
 			'/user/deletion',
 		] as $route) {
 			$this->assertStringContainsString($route, $html);
 		}
 
-		$this->assertSame(7, substr_count($html, '<li>'));
+		$this->assertSame(6, substr_count($html, '<li>'));
 	}
 }

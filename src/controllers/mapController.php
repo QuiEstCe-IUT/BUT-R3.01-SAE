@@ -32,10 +32,6 @@ class MapController {
                 'url'   => '/user/forgotten_password'
             ],
             [
-                'title' => 'Articles',
-                'url'   => '/article'
-            ],
-            [
                 'title' => 'Mentions Légales',
                 'url'   => '/legalNotice'
             ],
