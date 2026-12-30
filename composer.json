@@ -1,9 +1,11 @@
 {
-    "name": "quiestce/website",
-    "description": "SAE R3.01",
+    "name": "quisontils/website",
+    "description": "Qui sont-ils ? — SAE R3.01",
     "type": "project",
     "license": "proprietary",
-    
+    "require": {
+        "php": ">=8.4"
+    },
     "require-dev": {
         "phpunit/phpunit": "^13.3",
         "phpstan/phpstan": "^2.2",
@@ -12,7 +14,8 @@
     "scripts": {
         "stan": "phpstan analyse --memory-limit=512M",
         "cs": "phpcs",
-        "test": "phpunit",
+        "cs:fix": "phpcbf",
+        "test": "phpunit -c phpunit.xml",
         "doc": "phpdoc -d src,core -t docs/api"
     }
 }

@@ -9,3 +9,9 @@ docs/api/
 docs/.cache/
 .phpdoc/
 *.phar
+.env
+.env.local
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
