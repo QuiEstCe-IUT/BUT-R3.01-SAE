@@ -16,7 +16,7 @@ class UtilsTest extends TestCase
         $output = ob_get_clean();
 
         $this->assertStringContainsString('<link rel="icon" type="image/x-icon" href="favicon.ico">', $output);
-        $this->assertStringContainsString('<title>Qui est-ce?</title>', $output);
+        $this->assertStringContainsString('<title>Qui sont-ils ?</title>', $output);
         $this->assertStringContainsString('og:title', $output);
     }
 

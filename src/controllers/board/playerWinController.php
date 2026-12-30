@@ -6,11 +6,11 @@ use src\views\board\PlayerWinView;
 use src\models\UserModel;
 
 /**
- * Controller to simply choose which character you want to eliminate from your board
+ * Controller for displaying the victory screen when a player wins the game.
  */
-class ChooseController {
+class PlayerWinController {
     /**
-     * Render the board view with a button to finish eliminating characters and move onto the next question
+     * Render the victory view with the winner's name and secret character.
      *
      * @return void
      */

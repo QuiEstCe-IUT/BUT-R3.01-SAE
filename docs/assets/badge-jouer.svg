@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="190" height="20" role="img" aria-label="Jouer: Infra en construction">
+  <title>Jouer: Infra en construction</title>
+  <linearGradient id="s" x2="0" y2="100%">
+    <stop offset="0" stop-color="#bbb" stop-opacity=".1"/>
+    <stop offset="1" stop-opacity=".1"/>
+  </linearGradient>
+  <clipPath id="r">
+    <rect width="190" height="20" rx="3" fill="#fff"/>
+  </clipPath>
+  <g clip-path="url(#r)">
+    <rect width="58" height="20" fill="#555"/>
+    <rect x="58" width="132" height="20" fill="#f59e0b"/>
+    <rect width="190" height="20" fill="url(#s)"/>
+  </g>
+  <image x="5" y="3" width="14" height="14" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABwAAAAcCAYAAAByDd+UAAACFUlEQVR42u2Wu2tUURCHvxPXTlFJSOELERFsBEGbWCk+ClsRrIUEsfUvsBJs0kZQxKBFIGBliqhVRKJFxAgKxsZHkGAgGohudvd+NrNyWJKwG/d2DlzOcJg5v/mdedwDbYp6SR1V36k/1Kq6rL5X76sX6Iaog+qs7clT9ei/gN2JgybUZ+qqWleLlq+uNsJ2WT213pk9G4DdBE4AX4EdQG/Y9wApzBpAke3XgG3AuLqvE2bHI9oRdUH9rt4IJgarXOrZ3mqsdztheAX4DVSAPmA62DSAejB8CQwBc8AWwPBt6hfVvnbYHWuJvlBr6pI6FnpDHQ/7nerzjKlZPs+3w7AXmAFWIj8F8A14BZzN/B4CpJSWgKuRvxTsilg7yuO9iPxRVOlKxnp4Dfu5jGUt9MFWu8oGmBVgICLfGnuzwK2U0uga9ttjTdnefCeAM9EOC8AHYCqlNLXObVwG+qOomi1SBd7QbVEPqPNRKI24zkKdLANsQP2YVWaR5e90N4FOqrdb2qCIga460i2gg+rnlj5tXmVzwkx0k9meOLjIAOoZ+IMy8vYlABvZRFlUr1GGqG+z4qir4+r+dv17NoHZHGHVGNRPUkqf2nWubALwOvATWAT2hv5f/kraZOEMAYeB6ZTSWKkRqo9bGn+4TLBzAVLNXnCqh8pqi/51KnxXWQx3x1Qx+yu8LjuHZ+J5/0t9oR7pxP8PnCq7bAj9IdYAAAAASUVORK5CYII="/>
+  <g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="110">
+    <text aria-hidden="true" x="375" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="310">Jouer</text>
+    <text x="375" y="140" transform="scale(.1)" fill="#fff" textLength="310">Jouer</text>
+    <text aria-hidden="true" x="1240" y="150" fill="#010101" fill-opacity=".3" transform="scale(.1)" textLength="1180">Infra en construction</text>
+    <text x="1240" y="140" transform="scale(.1)" fill="#fff" textLength="1180">Infra en construction</text>
+  </g>
+</svg>
